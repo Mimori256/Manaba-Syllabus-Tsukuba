@@ -2,7 +2,8 @@ window.onload = function () {
   //Url check
   let pattern = new RegExp("https://manaba.tsukuba.ac.jp/ct/course_[0-9]+$");
   if (pattern.test(location.href) === true) {
-    const courseCode = document.getElementsByClassName("coursecode")[0].innerText;
+    const courseCode = document.querySelector(".coursecode")?.innerText.match(/[^,\s]+/)?.[0];
+    if (!courseCode) return;
     const now = new Date();
     const currentYear =  now.getFullYear();
     const currentMonth = now.getMonth() + 1;
